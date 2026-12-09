@@ -113,91 +113,51 @@ class ZaraCompilerDriver:
             for instr in opt_tac:
                 print(format_oop_tac(instr))
 
-        # Phase 6: Target Machine Code Generation (x86-64 Assembly)
+                # Phase 6: Target Machine Code Generation (x86-64)
+        print("\n[Phase 6] Generating x86-64 Assembly...")
         codegen = X86CodeGenerator()
-        assembly = codegen.generate(opt_tac)
-        print("\n[Phase 6] Target x86-64 Assembly generation succeeded.")
-
+        assembly_output = codegen.generate(opt_tac)
+        
         if show_asm:
-            print("\n--- GENERATED TARGET ASSEMBLY (x86-64) ---")
-            print(assembly)
+            print("\n--- GENERATED x86-64 ASSEMBLY ---")
+            print(assembly_output)
 
-        print("\n✔ COMPILATION COMPLETED SUCCESSFULLY.")
+        print("\n" + "=" * 65)
+        print("COMPILATION SUCCESSFUL!")
+        print("=" * 65)
         return True
 
 
-# --- Demonstration: Valid End-to-End Build vs. Multi-Error Recovery ---
+# --- Demonstration: Full Compilation Pipeline ---
 if __name__ == "__main__":
+    
+    # A sample Zara program that tests classes, inheritance, loops, and math
+    sample_program = """
+    
+    class Vehicle {
+        int speed;
+        func int get_speed() {
+            return speed;
+        }
+    }
+
+    func int calculate(int x) {
+        int total = 0;
+        for (int i = 5; i > 0; i = i - 1) {
+            total = total - x * 2; 
+        }
+        return total;
+    }
+
+    Vehicle v = new Vehicle();
+    int result = calculate(10);
+    """
+
     driver = ZaraCompilerDriver()
-
-    # 1. Complete, Valid Zara Program exercising OOP, Loops, Conditionals, Arrays, Stacks & Optimization
-    valid_program = """
-    class Device {
-        int id;
-        func int status() {
-            return 1;
-        }
-    }
-
-    class Sensor inherits Device {
-        int threshold;
-        func int status() {
-            return 200;
-        }
-        func int calibrate(int limit) {
-            int scale = 5 * 4;
-            int unused_var = 99 * 99;
-            int acc = 0;
-
-            for (int i = limit; i > 0; i = i - 1) {
-                int step = scale - 2;
-                acc = acc - step;
-            }
-
-            if (acc == 0) {
-                acc = 1;
-            } else {
-                acc = acc / 2;
-            }
-            return acc;
-        }
-    }
-
-    Sensor s = new Sensor();
-    int st = s.status();
-    int cal = s.calibrate(3);
-    """
-
-    print("\n>>> TEST 1: FULL VALID PROGRAM COMPILATION <<<")
-    driver.compile(valid_program, show_ir=True, show_asm=True)
-
-    # 2. Program with Multiple Lexical & Syntax Errors (Tests Panic-Mode Recovery)
-    broken_syntax_program = """
-    int a = 10 @ 2;
-    func int test_recovery(int x) {
-        int y = (x * 2;
-        if (x > 5) {
-            x = x - 1;
-        }
-        int z = 100 / ;
-        return x;
-    }
-    """
-
-    print("\n>>> TEST 2: LEXICAL + PANIC-MODE SYNTAX RECOVERY <<<")
-    driver.compile(broken_syntax_program, show_ir=False, show_asm=False)
-
-    # 3. Program with Multiple Semantic Errors
-    broken_semantic_program = """
-    func int bad_types(int count) {
-        string label = "Zara";
-        int fail1 = label - 5;
-        stack nums of int;
-        nums.push("wrong_type");
-        unknown_var = 42;
-        return "not_an_int";
-    }
-    """
-
-    print("\n>>> TEST 3: SEMANTIC ERROR REPORTING <<<")
-    driver.compile(broken_semantic_program, show_ir=False, show_asm=False)
+    
+    # Run the full pipeline and print the IR and Assembly
+    success = driver.compile(sample_program, show_ir=True, show_asm=True)
+    
+    if not success:
+        print("\nCompilation failed. Check the errors above.")
+        
