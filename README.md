@@ -2,6 +2,12 @@
 
 A multi-phase compiler for the **Zara** programming language implemented in Python, covering symbol table management, lexical analysis, top-down and bottom-up parsing, semantic analysis, syntax-directed translation, Three-Address Code (TAC) optimization, object-oriented vtable lowering, x86-64 assembly generation, and error recovery.
 
+## Group Members
+1. [Tracy Ndiritu] - [C026-01-0783/2024] 
+2. [Collins Kinyua] - [C026-01-0778/2024] 
+3. [Milda Milenjia] - [C026-01-0757/2024] 
+4. [Celestine Jepkemboi] - [C026-01-0796] 
+
 ## Supported Language Features
 * **Data Types:** `int`, `float`, `string`, `array`, `stack`
 * **Operators:** `=` (assignment), `*`, `/`, `-`, `>`, `==`
